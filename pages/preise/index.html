@@ -101,8 +101,12 @@
             <input type="text" id="anmeldung-name" placeholder="Vor- und Nachname" required/>
           </div>
           <div class="form-group" style="margin-top:12px">
-            <label>Telefon oder E-Mail</label>
-            <input type="text" id="anmeldung-kontakt" placeholder="Damit wir Sie erreichen können" required/>
+            <label for="anmeldung-telefon">Telefonnummer</label>
+            <input type="tel" id="anmeldung-telefon" name="telefon" placeholder="Ihre Telefonnummer" autocomplete="tel" inputmode="tel" pattern="[\d\s+\(\)\/\-]{6,}" title="Bitte eine gültige Telefonnummer eingeben" required/>
+          </div>
+          <div class="form-group" style="margin-top:12px">
+            <label for="anmeldung-email">E-Mail-Adresse</label>
+            <input type="email" id="anmeldung-email" name="email" placeholder="Ihre E-Mail-Adresse" autocomplete="email" required/>
           </div>
           <div class="form-group" style="margin-top:12px">
             <label>Ausgefülltes Formular (PDF oder Foto)</label>
@@ -129,7 +133,10 @@
 
       const formData = new FormData();
       formData.append('name', document.getElementById('anmeldung-name').value);
-      formData.append('telefon', document.getElementById('anmeldung-kontakt').value);
+      const telefon = document.getElementById('anmeldung-telefon').value.trim();
+      const email = document.getElementById('anmeldung-email').value.trim();
+      formData.append('telefon', telefon + ' · ' + email);
+      formData.append('email', email);
       formData.append('leistungsart', 'Anmeldeformular');
       formData.append('formular', document.getElementById('anmeldung-file').files[0]);
 

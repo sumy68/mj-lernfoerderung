@@ -102,8 +102,12 @@
             <input type="text" id="but-name" placeholder="Vor- und Nachname" required/>
           </div>
           <div class="form-group" style="margin-top:12px">
-            <label>Telefon oder E-Mail</label>
-            <input type="text" id="but-telefon" placeholder="Damit wir Sie erreichen können" required/>
+            <label for="but-telefon">Telefonnummer</label>
+            <input type="tel" id="but-telefon" name="telefon" placeholder="Ihre Telefonnummer" autocomplete="tel" inputmode="tel" pattern="[\d\s+\(\)\/\-]{6,}" title="Bitte eine gültige Telefonnummer eingeben" required/>
+          </div>
+          <div class="form-group" style="margin-top:12px">
+            <label for="but-email">E-Mail-Adresse</label>
+            <input type="email" id="but-email" name="email" placeholder="Ihre E-Mail-Adresse" autocomplete="email" required/>
           </div>
           <div class="form-group" style="margin-top:12px">
             <label>Leistungsart</label>
@@ -143,7 +147,10 @@
 
       const formData = new FormData();
       formData.append('name', document.getElementById('but-name').value);
-      formData.append('telefon', document.getElementById('but-telefon').value);
+      const telefon = document.getElementById('but-telefon').value.trim();
+      const email = document.getElementById('but-email').value.trim();
+      formData.append('telefon', telefon + ' · ' + email);
+      formData.append('email', email);
       formData.append('leistungsart', document.getElementById('but-leistungsart').value);
       formData.append('formular', document.getElementById('but-file').files[0]);
 
