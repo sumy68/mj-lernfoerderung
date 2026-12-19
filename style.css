@@ -753,3 +753,6 @@ body.consent-banner-open .floating-wa { display:none; }
 .but-page .cta-block {
   text-align: left;
 }
+/* ══ TEXTLINK IM FLIESSTEXT ══ */
+.inline-link { color: var(--purple-dark); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color 0.2s; }
+.inline-link:hover { color: var(--purple); }
